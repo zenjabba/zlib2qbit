@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  zlib-parser:
+    build: .
+    container_name: zlib-torrent-parser
+    volumes:
+      - ./output:/output
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: "no"
