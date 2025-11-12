@@ -51,9 +51,10 @@ python parse_torrents.py
 
 After running, you'll find the following in the `output/` directory:
 
-1. **`*.torrent`** - All downloaded torrent files
-2. **`torrents_summary.txt`** - A detailed summary of all torrents
-3. **`add_to_qbittorrent.sh`** - A batch script to add torrents via qBittorrent API
+1. **`*.torrent`** - All downloaded torrent files (validated bencode format)
+2. **`torrents_summary.txt`** - A detailed summary with download status for each torrent
+3. **`torrent_urls.txt`** - A simple list of all torrent URLs for reference
+4. **`add_to_qbittorrent.sh`** - A batch script to add torrents via qBittorrent API
 
 ## Adding Torrents to qBittorrent
 
@@ -121,8 +122,20 @@ zlib2qbit/
 1. **Fetch**: Downloads the HTML page from Anna's Archive ZLib torrents
 2. **Parse**: Extracts all torrent links using BeautifulSoup
 3. **Filter**: Removes metadata torrents based on filename patterns
-4. **Download**: Downloads each non-metadata torrent file
+4. **Download**: Downloads each non-metadata torrent file with retry logic and validation
 5. **Generate**: Creates helper scripts and summary files
+
+### Supported Torrent Formats
+
+The tool recognizes and downloads these Anna's Archive torrent formats:
+
+- **Data torrents**: `pilimi-zlib-0-119999.torrent`
+- **Archive data files**: `annas_archive_data__aacid__zlib3_files__20251027T180254Z.torrent`
+
+The tool automatically filters out:
+- Metadata torrents (`*metadata*.torrent`)
+- JSON/text files (`.json`, `.txt`)
+- Meta information files (`*_meta.torrent`, `*-meta.torrent`)
 
 ## Troubleshooting
 
